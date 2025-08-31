@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leon Kennedy Fan Sitesi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+            color: #f3f4f6;
+        }
+        .bg-cover-image {
+            background-image: url('https://i.hizliresim.com/3bec9w2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .page-content {
+            display: none;
+        }
+        .page-content.active {
+            display: block;
+        }
+        .image-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .image-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-image {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            color: #f3f4f6;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .modal-close:hover {
+            color: #e5e7eb;
+        }
+        .gallery-image {
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .gallery-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <!-- Navigasyon Menüsü -->
+    <nav class="fixed top-0 left-0 w-full bg-black bg-opacity-70 p-4 z-50 rounded-b-lg shadow-lg">
+        <ul class="flex flex-wrap justify-center space-x-2 md:space-x-8 text-sm md:text-base">
+            <li><a href="#home" class="nav-link px-4 py-2 rounded-full transition duration-300 ease-in-out hover:bg-red-700 hover:text-white">ANA SAYFA</a></li>
+            <li><a href="#about" class="nav-link px-4 py-2 rounded-full transition duration-300 ease-in-out hover:bg-red-700 hover:text-white">HAKKINDA</a></li>
+            <li><a href="#games" class="nav-link px-4 py-2 rounded-full transition duration-300 ease-in-out hover:bg-red-700 hover:text-white">OYUNLAR</a></li>
+            <li><a href="#films" class="nav-link px-4 py-2 rounded-full transition duration-300 ease-in-out hover:bg-red-700 hover:text-white">FİLMLER/DİZİLER</a></li>
+            <li><a href="#gallery" class="nav-link px-4 py-2 rounded-full transition duration-300 ease-in-out hover:bg-red-700 hover:text-white">GALERİ</a></li>
+        </ul>
+    </nav>
+
+    <!-- Sayfa İçerikleri -->
+    <main class="pt-24 pb-8">
+
+        <!-- Ana Sayfa -->
+        <section id="home" class="page-content active h-screen flex flex-col justify-center items-center bg-cover-image text-white text-center">
+            <div class="bg-black bg-opacity-60 p-8 rounded-xl backdrop-blur-sm">
+                <h1 class="text-6xl md:text-9xl font-bold tracking-wider animate-pulse">
+                    LEON KENNEDY
+                </h1>
+            </div>
+        </section>
+
+        <!-- Hakkında Sayfası -->
+        <section id="about" class="page-content p-4 md:p-8 min-h-screen flex flex-col items-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center text-red-600">Hakkında</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full max-w-7xl">
+                <!-- Kişisel Bilgiler -->
+                <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:bg-gray-700 transition-all duration-300">
+                    <h3 class="text-2xl font-semibold mb-4 text-red-400">Kişisel Bilgiler</h3>
+                    <p class="text-lg leading-relaxed">Leon, Raccoon City Polis Departmanı'nda bir çaylak memur olarak kariyerine başladı. Şehrin zombi salgınına maruz kalmasıyla hayatta kalma mücadelesi verdi ve bu olaylar onu bir federal ajana dönüştürdü. Cesareti, yetenekleri ve adalet duygusuyla, insanlığın son umutlarından biri haline geldi.</p>
+                </div>
+                <!-- Aşk Hayatı -->
+                <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:bg-gray-700 transition-all duration-300">
+                    <h3 class="text-2xl font-semibold mb-4 text-red-400">Aşk Hayatı</h3>
+                    <p class="text-lg leading-relaxed">Leon'un hayatındaki en önemli ilişkilerden biri, harika bir insan olan Ükke Brid ile olanıdır. İlişkileri, karşılıklı saygı, güven ve mutluluk üzerine kurulmuştur. Birlikte çıktıkları maceralar, bağlarını daha da güçlendirmiş ve her zaman birbirlerine destek olmuşlardır. Ükke, Leon'a güç veren, neşeli ve güvenilir bir yol arkadaşıdır.</p>
+                </div>
+                <!-- Düşmanları -->
+                <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:bg-gray-700 transition-all duration-300">
+                    <h3 class="text-2xl font-semibold mb-4 text-red-400">Düşmanları</h3>
+                    <p class="text-lg leading-relaxed">Kariyeri boyunca Leon, insanlığı tehdit eden birçok güçlü düşmanla karşılaştı. Bunlar arasında Albert Wesker, Osmund Saddler gibi biyolojik silah üreticileri ve terörist liderler bulunur. Her biri, Leon'un yeteneklerini ve dayanıklılığını sonuna kadar zorlamıştır.</p>
+                </div>
+                <!-- Arkadaşları -->
+                <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:bg-gray-700 transition-all duration-300">
+                    <h3 class="text-2xl font-semibold mb-4 text-red-400">Arkadaşları</h3>
+                    <p class="text-lg leading-relaxed">Leon, zorlu görevlerinde yalnız değildir. En yakın arkadaşlarından biri, Raccoon City'de tanıştığı Claire Redfield'dır. Ayrıca, Chris Redfield ve Jill Valentine gibi diğer önemli müttefiklerle de omuz omuza savaşmıştır. Bu dostluklar, hayatta kalma mücadelelerinde ona güç vermiştir.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Oyunlar Sayfası -->
+        <section id="games" class="page-content p-4 md:p-8 min-h-screen flex flex-col items-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center text-red-600">Leon'un Oyunları</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-7xl">
+                <!-- Resident Evil 2 -->
+                <img src="https://i.hizliresim.com/q3kw77s.jpeg" alt="Resident Evil 2" class="rounded-lg shadow-xl w-full h-auto object-cover game-film-image gallery-image">
+                <!-- Resident Evil 4 -->
+                <img src="https://i.hizliresim.com/7xh9pbh.jpeg" alt="Resident Evil 4" class="rounded-lg shadow-xl w-full h-auto object-cover game-film-image gallery-image">
+                <!-- Resident Evil 6 -->
+                <img src="https://i.hizliresim.com/7mn5g80.jpeg" alt="Resident Evil 6" class="rounded-lg shadow-xl w-full h-auto object-cover game-film-image gallery-image">
+            </div>
+        </section>
+
+        <!-- Filmler/Diziler Sayfası -->
+        <section id="films" class="page-content p-4 md:p-8 min-h-screen flex flex-col items-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center text-red-600">Leon'un Filmleri/Dizileri</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 w-full max-w-7xl">
+                <!-- Degeneration -->
+                <img src="https://i.hizliresim.com/csjqxfn.jpeg" alt="Resident Evil: Degeneration" class="rounded-lg shadow-xl w-full h-auto object-cover game-film-image gallery-image">
+                <!-- Damnation -->
+                <img src="https://i.hizliresim.com/bjs6rci.jpeg" alt="Resident Evil: Damnation" class="rounded-lg shadow-xl w-full h-auto object-cover game-film-image gallery-image">
+                <!-- Vendetta -->
+                <img src="https://i.hizliresim.com/fnyzxfc.jpeg" alt="Resident Evil: Vendetta" class="rounded-lg shadow-xl w-full h-auto object-cover game-film-image gallery-image">
+                <!-- Infinite Darkness -->
+                <img src="https://i.hizliresim.com/3yvsh9y.jpeg" alt="Resident Evil: Infinite Darkness" class="rounded-lg shadow-xl w-full h-auto object-cover game-film-image gallery-image">
+                <!-- Death Island -->
+                <img src="https://i.hizliresim.com/a8no0oy.jpeg" alt="Resident Evil: Death Island" class="rounded-lg shadow-xl w-full h-auto object-cover game-film-image gallery-image">
+            </div>
+        </section>
+
+        <!-- Galeri Sayfası -->
+        <section id="gallery" class="page-content p-4 md:p-8 min-h-screen flex flex-col items-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center text-red-600">Galeri</h2>
+            <div class="flex flex-col md:flex-row gap-4 mb-8 w-full max-w-xl">
+                <input type="text" id="image-url-input" placeholder="Görsel URL'si girin" class="flex-grow p-3 rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-600">
+                <button id="add-image-btn" class="bg-red-600 text-white px-6 py-3 rounded-lg shadow-lg font-semibold transition-all duration-300 hover:bg-red-700 hover:shadow-xl">Görsel Ekle</button>
+            </div>
+            <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 w-full max-w-7xl">
+                <!-- Galeri görselleri buraya eklenecek -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Resim Modalı -->
+    <div id="image-modal" class="image-modal-overlay">
+        <span id="modal-close-btn" class="modal-close">&times;</span>
+        <img id="modal-image" src="" alt="Büyük Görsel" class="modal-image">
+    </div>
+
+    <script>
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageContents = document.querySelectorAll('.page-content');
+        const homePage = document.getElementById('home');
+        const imageUrlInput = document.getElementById('image-url-input');
+        const addImageBtn = document.getElementById('add-image-btn');
+        const galleryGrid = document.getElementById('gallery-grid');
+        const imageModal = document.getElementById('image-modal');
+        const modalImage = document.getElementById('modal-image');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+
+        // Başlangıç görselleri
+        const initialGalleryImages = [
+            'https://i.hizliresim.com/csjqxfn.jpeg',
+            'https://i.hizliresim.com/bjs6rci.jpeg',
+            'https://i.hizliresim.com/a8no0oy.jpeg',
+            'https://i.hizliresim.com/fnyzxfc.jpeg',
+            'https://i.hizliresim.com/3yvsh9y.jpeg',
+            'https://i.hizliresim.com/7xh9pbh.jpeg',
+            'https://i.hizliresim.com/1ojbc2y.jpeg',
+            'https://i.hizliresim.com/sqzuivj.jpeg',
+            'https://i.hizliresim.com/kzeu7yr.jpeg',
+            'https://i.hizliresim.com/s6ohxz7.jpeg',
+            'https://i.hizliresim.com/49vs2aq.jpg'
+        ];
+
+        // Sayfalar arasında geçiş
+        function switchPage(pageId) {
+            pageContents.forEach(page => {
+                page.classList.remove('active');
+            });
+            const targetPage = document.querySelector(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+        }
+
+        // Navigasyon tıklama olayları
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('href');
+                switchPage(pageId);
+                // Scroll to the top of the new page
+                if (pageId !== '#home') {
+                    document.querySelector(pageId).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Galeri görseli oluşturma ve ekleme fonksiyonu
+        function createGalleryItem(url) {
+            const container = document.createElement('div');
+            container.classList.add('relative', 'group');
+
+            const img = document.createElement('img');
+            img.src = url;
+            img.alt = 'Galeri Görseli';
+            img.classList.add('w-full', 'h-full', 'object-cover', 'rounded-lg', 'shadow-xl', 'gallery-image');
+
+            img.addEventListener('click', () => {
+                modalImage.src = url;
+                imageModal.classList.add('active');
+            });
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.innerHTML = '&times;';
+            deleteBtn.classList.add('absolute', 'top-2', 'right-2', 'bg-red-600', 'text-white', 'rounded-full', 'w-8', 'h-8', 'flex', 'items-center', 'justify-center', 'opacity-0', 'group-hover:opacity-100', 'transition-opacity', 'duration-300', 'hover:bg-red-700');
+            deleteBtn.addEventListener('click', () => {
+                container.remove();
+            });
+
+            container.appendChild(img);
+            container.appendChild(deleteBtn);
+            galleryGrid.appendChild(container);
+        }
+
+        // Başlangıçta galeriye görselleri ekle
+        initialGalleryImages.forEach(url => createGalleryItem(url));
+
+        // Yeni görsel ekleme
+        addImageBtn.addEventListener('click', () => {
+            const url = imageUrlInput.value;
+            if (url) {
+                createGalleryItem(url);
+                imageUrlInput.value = '';
+            } else {
+                alert('Lütfen geçerli bir görsel URL\'si girin.'); // Bu satır gerçek bir projede custom modal ile değiştirilmelidir.
+            }
+        });
+
+        // Modal kapatma
+        modalCloseBtn.addEventListener('click', () => {
+            imageModal.classList.remove('active');
+        });
+
+        imageModal.addEventListener('click', (e) => {
+            if (e.target === imageModal) {
+                imageModal.classList.remove('active');
+            }
+        });
+
+    </script>
+</body>
+</html>
